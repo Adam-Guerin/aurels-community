@@ -2,7 +2,7 @@
 
 ## Community server
 
-The intended license for the Aurels Community server distribution is GNU Affero General Public License version 3 only (SPDX `AGPL-3.0-only`). The license text is in [LICENSE](LICENSE). Copyright remains with the respective rights holders. This scope includes the server, dashboard, database migrations and installation sources. The bundled SDK sources are included in this distribution. A separate distribution of an SDK may be licensed independently by its rights holders.
+The Aurels Community server distribution is licensed under GNU Affero General Public License version 3 only (SPDX `AGPL-3.0-only`). The license text is in [LICENSE](LICENSE). Copyright remains with the respective rights holders. This scope includes the server, dashboard, database migrations and installation sources. The bundled SDK sources are included in this distribution. A separate distribution of an SDK may be licensed independently by its rights holders.
 
 The software license grants no separate permission to use Aurels names and logos as trademarks.
 

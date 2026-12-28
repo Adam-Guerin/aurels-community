@@ -24,6 +24,6 @@ The runner owns the tool credentials and dispatch boundary. The control plane re
 
 ## License and corresponding source
 
-The Community server distribution is prepared for release under [AGPL-3.0-only](LICENSE). [NOTICE](NOTICE) records the source scope and preserves existing Apache-2.0 grants for shared files.
+The Community server distribution is licensed under [AGPL-3.0-only](LICENSE). [NOTICE](NOTICE) records the source scope and preserves existing Apache-2.0 grants for shared files.
 
 When you deploy a modified server covered by the AGPL, offer its users the corresponding source for the version they are using. See the [operations guide](docs/COMMUNITY_OPERATIONS.md#corresponding-source).

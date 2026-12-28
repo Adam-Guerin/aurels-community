@@ -2,7 +2,7 @@ name: Community acceptance
 on:
   pull_request:
   push:
-    branches: [main, release/agpl-server]
+    branches: [main]
 permissions:
   contents: read
 jobs:

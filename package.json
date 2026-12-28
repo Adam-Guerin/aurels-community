@@ -51,5 +51,6 @@
     "playwright": "1.65.2",
     "typescript": "^5",
     "vitest": "4.1.12"
-  }
+  },
+  "license": "AGPL-3.0-only"
 }
