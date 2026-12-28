@@ -57,3 +57,7 @@ docker run --rm --network none \
 ## Backup validation scope
 
 The quickstart checks its on-disk output and database audit records. A cold database archive from a stopped local installation was restored into a separate Docker volume with the same Postgres image and no network. The restored two-event audit chain verified. The rehearsal covered database recovery. Production secrets rotation, provider reconciliation, independent audit checkpoints and durable provider execution receipts require separate validation.
+
+## Corresponding source
+
+When operating a modified AGPL-covered Community server, give remote users a prominent way to obtain the corresponding source of the running version. Point users to the exact revision or source archive, including any changes and the applicable build and installation scripts. Keep the offer accessible while that version is deployed.

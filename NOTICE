@@ -1,0 +1,41 @@
+# Aurels Community notices
+
+## Community server
+
+The intended license for the Aurels Community server distribution is GNU Affero General Public License version 3 only (SPDX `AGPL-3.0-only`). The license text is in [LICENSE](LICENSE). Copyright remains with the respective rights holders. This scope includes the server, dashboard, database migrations and installation sources. The bundled SDK sources are included in this distribution. A separate distribution of an SDK may be licensed independently by its rights holders.
+
+The software license grants no separate permission to use Aurels names and logos as trademarks.
+
+## Material previously released under Apache 2.0
+
+The following files are included from [Aurels Action Checks v0.1.0](https://github.com/Adam-Guerin/aurels-action-checks/tree/v0.1.0) with the original Apache-2.0 grant preserved. The license text is in [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt).
+
+- `.github/ISSUE_TEMPLATE/bug_report.yml`
+- `.github/ISSUE_TEMPLATE/config.yml`
+- `.github/ISSUE_TEMPLATE/feature_request.yml`
+- `.github/pull_request_template.md`
+- `CODE_OF_CONDUCT.md`
+- `SECURITY.md`
+- `docs/action-checks-architecture.md`
+- `examples/tenant-crm/README.md`
+- `examples/tenant-crm/cases.ts`
+- `examples/tenant-crm/crm.ts`
+- `examples/tenant-crm/evaluate.ts`
+- `examples/tenant-crm/policy.json`
+- `lib/actions/policy-patterns.ts`
+- `lib/aurels/local-dispatch.ts`
+- `lib/aurels/policy-engine.ts`
+- `lib/aurels/types.ts`
+- `packages/sdk/src/exact-json.ts`
+- `scripts/aurels.ts`
+- `scripts/lib/register-test-typescript.mjs`
+- `scripts/lib/typescript-test-loader.mjs`
+- `tests/tenant-crm-cli.test.mjs`
+
+Community adapts the Action Checks repository configuration and contributor guidance in `.gitignore`, `CONTRIBUTING.md` and `package.json`. The original Apache-2.0 grant continues to apply to the incorporated material. The Community README and dependency lockfile describe and configure the server distribution.
+
+## Dependencies and container base
+
+The source checkout references npm packages in `package-lock.json`, the Python build backend in `packages/sdk-python/pyproject.toml`, the Node.js base in `Dockerfile`, and the Supabase CLI and its services in the local installation guide. Each dependency keeps its upstream license and notices. The repository contains no installed dependency tree or container image.
+
+Anyone redistributing an installed dependency tree or a prebuilt image should retain the applicable upstream license and attribution files for what that artifact actually contains. Review the native image dependencies and the base image as well as the npm runtime tree.
