@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible issue with Aurels
+body:
+  - type: markdown
+    attributes:
+      value: Use the private reporting process in SECURITY.md for vulnerabilities. Use synthetic data in this form.
+  - type: input
+    id: revision
+    attributes:
+      label: Revision and runtime
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps using synthetic data
+    validations:
+      required: true

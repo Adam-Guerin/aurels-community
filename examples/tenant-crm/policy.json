@@ -1,0 +1,116 @@
+[
+  {
+    "id": "read-allow",
+    "name": "read allow",
+    "decision": "ALLOW",
+    "match": {
+      "provider": "fixture-crm",
+      "operation": "read"
+    },
+    "conditions": [
+      {
+        "field": "context.metadata.role",
+        "operator": "in",
+        "value": [
+          "viewer",
+          "editor",
+          "manager"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "update-allow",
+    "name": "update allow",
+    "decision": "ALLOW",
+    "match": {
+      "provider": "fixture-crm",
+      "operation": "update"
+    },
+    "conditions": [
+      {
+        "field": "context.metadata.role",
+        "operator": "in",
+        "value": [
+          "editor",
+          "manager"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prioritize-allow",
+    "name": "prioritize allow",
+    "decision": "ALLOW",
+    "match": {
+      "provider": "fixture-crm",
+      "operation": "prioritize"
+    },
+    "conditions": [
+      {
+        "field": "context.metadata.role",
+        "operator": "in",
+        "value": [
+          "editor",
+          "manager"
+        ]
+      },
+      {
+        "field": "action.parameters.priority",
+        "operator": "gte",
+        "value": 1
+      },
+      {
+        "field": "action.parameters.priority",
+        "operator": "lte",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": "export-block",
+    "name": "export block",
+    "decision": "BLOCK",
+    "match": {
+      "provider": "fixture-crm",
+      "operation": "export"
+    },
+    "conditions": []
+  },
+  {
+    "id": "delete-allow",
+    "name": "delete allow",
+    "decision": "ALLOW",
+    "match": {
+      "provider": "fixture-crm",
+      "operation": "delete"
+    },
+    "conditions": [
+      {
+        "field": "context.metadata.role",
+        "operator": "in",
+        "value": [
+          "manager"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "delete-require_approval",
+    "name": "delete require_approval",
+    "decision": "REQUIRE_APPROVAL",
+    "match": {
+      "provider": "fixture-crm",
+      "operation": "delete"
+    },
+    "conditions": [
+      {
+        "field": "context.metadata.role",
+        "operator": "in",
+        "value": [
+          "manager"
+        ]
+      }
+    ]
+  }
+]

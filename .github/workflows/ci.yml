@@ -1,0 +1,89 @@
+name: Community acceptance
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  community:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AURELS_COMMUNITY_DIR: ${{ runner.temp }}/aurels-community
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: supabase/setup-cli@v3
+        with:
+          version: "2.65.5"
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
+      - run: npm run type-check
+      - run: npm run verify:supabase-migrations
+      - run: npm run build:sdk
+      - run: npm run test:action-checks
+      - run: npm run test:community-installation
+      - run: python -m pip install ./packages/sdk-python
+      - run: python -m unittest discover -s packages/sdk-python/tests
+      - run: npx playwright install --with-deps chromium
+      - run: npm run community:up
+      - run: npm run test:e2e:community-surface
+      - name: Verify review against the running control plane
+        run: |
+          set -a
+          source "$AURELS_COMMUNITY_DIR/runtime.env"
+          set +a
+          export AURELS_E2E_USE_LOCAL_INSTALLATION=1
+          export AURELS_E2E_APP_URL="$NEXT_PUBLIC_APP_URL"
+          export AURELS_E2E_OWNER_EMAIL="$AURELS_WORKSPACE_PROVISIONING_EMAILS"
+          npm run test:e2e:control-plane
+      - run: npm run community:demo -- --python
+      - run: npm run test:e2e:community-browser
+      - name: Stop the disposable services
+        if: always()
+        run: |
+          if test -f "$AURELS_COMMUNITY_DIR/installation.json"; then
+            npm run community:down
+          fi
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Test install and upgrade on disposable PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql
+          export AURELS_TEST_POSTGRES_BIN="$(pg_config --bindir)"
+          node scripts/test-platform-postgres.mjs
+          node scripts/test-authorization-postgres.mjs
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan candidate history
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=gitleaks_8.30.0_linux_x64.tar.gz
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/$archive" -o "$RUNNER_TEMP/$archive"
+          (cd "$RUNNER_TEMP" && printf '%s  %s\n' '79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e' "$archive" | sha256sum --check --strict)
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact=100 --log-opts="--all"

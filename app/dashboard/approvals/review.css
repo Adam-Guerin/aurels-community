@@ -1,0 +1,8 @@
+.au-approval-layout { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.au-approval-queue { display: grid; gap: 8px; list-style: none; padding: 0; }
+.au-approval-queue .au-button { display: grid; width: 100%; justify-content: stretch; padding: 9px 12px; text-align: start; overflow-wrap: anywhere; }
+.au-approval-queue .au-button[aria-pressed="true"] { background: var(--au-selection); border-color: var(--au-focus); }
+.au-approval-queue span { color: var(--au-muted); font-weight: 400; font-size: 13px; }
+.au-approval-detail { overflow-wrap: anywhere; }
+.au-approval-detail h3 { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+@media (max-width: 680px) { .au-approval-layout { grid-template-columns: minmax(0, 1fr); } }

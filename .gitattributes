@@ -1,0 +1,5 @@
+* text=auto eol=lf
+/app/landing-reference/source.* text eol=lf
+/app/landing-reference/content.ts text eol=lf
+/app/landing-reference/landing.css text eol=lf
+/public/landing-reference/interaction.js text eol=lf

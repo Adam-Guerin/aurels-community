@@ -1,0 +1,56 @@
+{
+  "name": "aurels",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "cross-env CHOKIDAR_USEPOLLING=true next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "type-check": "tsc --noEmit -p tsconfig.typecheck.json",
+    "audit:runtime": "npm audit --omit=dev --audit-level=high",
+    "verify:supabase-migrations": "node scripts/verify-supabase-migrations.mjs",
+    "aurels": "node --experimental-transform-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/lib/register-test-typescript.mjs scripts/aurels.ts",
+    "test:action-checks": "node --test tests/tenant-crm-cli.test.mjs",
+    "test:community-installation": "node --test tests/community-installation.test.mjs",
+    "test:e2e:community-surface": "node scripts/test-community-surface.mjs",
+    "community:up": "node scripts/community.mjs up",
+    "build:sdk": "npm --prefix packages/sdk run build",
+    "community:status": "node scripts/community.mjs status",
+    "community:migrate": "node scripts/community.mjs migrate",
+    "community:down": "node scripts/community.mjs down",
+    "community:demo": "node --experimental-transform-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/lib/register-test-typescript.mjs examples/community/protected-notes.ts",
+    "test:e2e:community-browser": "node tests/integration/community-browser.mjs",
+    "test:e2e:control-plane": "node --experimental-transform-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/lib/register-test-typescript.mjs tests/integration/control-plane-e2e.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.54.0",
+    "@sentry/nextjs": "^11.26.0",
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.45.4",
+    "@tailwindcss/postcss": "^4.3.3",
+    "lucide-react": "^1.21.0",
+    "next": "16.5.1",
+    "postcss": "^8.5.23",
+    "tailwindcss": "^4.3.3",
+    "three": "^0.185.1",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "browserslist": "^4.28.8",
+    "cross-spawn": "7.1.2"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.185.4",
+    "@vitest/coverage-v8": "4.1.12",
+    "cross-env": "^7.0.3",
+    "eslint": "^9",
+    "eslint-config-next": "^16.5.1",
+    "playwright": "1.65.2",
+    "typescript": "^5",
+    "vitest": "4.1.12"
+  }
+}

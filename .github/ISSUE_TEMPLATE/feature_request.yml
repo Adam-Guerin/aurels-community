@@ -1,0 +1,16 @@
+name: Feature request
+description: Propose an improvement to Aurels
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: Describe the agent, tool and authorization boundary.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected outcome
+    validations:
+      required: true

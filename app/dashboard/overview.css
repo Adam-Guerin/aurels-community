@@ -1,0 +1,32 @@
+.au-overview { display: grid; gap: 18px; max-width: 1140px; }
+.au-overview .au-page-heading { margin-bottom: 0; }
+.au-overview-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.au-overview-toolbar select { width: auto; }
+.au-overview-card { min-width: 0; padding: clamp(12px, 1.4vw, 19px); }
+.au-overview-card-head { display: flex; align-items: center; gap: 7px; }
+.au-overview-card-head > svg { flex: none; color: var(--au-tone); }
+.au-overview-card-head h2 { min-width: 0; flex: 1; font-size: 14px; line-height: 1.25; font-weight: 700; }
+.au-overview-card strong { margin-top: 12px; font-size: clamp(27px, 3.3vw, 40px); }
+.au-overview-card.au-tone--critical strong, .au-overview-card.au-tone--warning strong { color: var(--au-tone); }
+a.au-overview-card:hover, a.au-overview-event:hover { background: var(--au-subtle); border-color: var(--au-focus); }
+.au-overview-events { padding: 0; margin: 0; list-style: none; }
+.au-overview-events li + li { border-top: 1px solid var(--au-border); }
+.au-overview-event { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 55px; padding: 7px 4px; }
+.au-overview-event-copy { display: grid; flex: 1; min-width: 0; }
+.au-overview-event-copy strong { font-weight: 650; overflow-wrap: anywhere; }
+.au-overview-event-copy > span { color: var(--au-muted); font-size: 13px; overflow-wrap: anywhere; }
+.au-overview-event > svg { color: var(--au-focus); flex: none; }
+.au-overview-example { justify-self: start; font-size: 13px; }
+@media (max-width: 480px) {
+  .au-overview { gap: 13px; }
+  .au-overview-toolbar .au-actions { display: grid; flex: 1 1 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .au-overview-toolbar .au-actions:has(> :nth-child(3)) { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+  .au-overview-toolbar select { width: 100%; min-width: 0; }
+  .au-overview-toolbar select:only-child,
+  .au-overview-toolbar .au-actions:has(> :nth-child(3)) > :first-child { grid-column: 1 / -1; }
+  .au-overview-metrics { gap: 8px; }
+  .au-overview-card-head { align-items: flex-start; }
+  .au-overview-card-head > svg { width: 14px; height: 14px; }
+  .au-overview-card-head .au-overview-arrow { display: none; }
+  .au-overview-card p { font-size: 12px; }
+}

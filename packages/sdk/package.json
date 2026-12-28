@@ -1,0 +1,12 @@
+{
+  "name": "@aurels/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./source": "./src/index.ts"
+  },
+  "files": ["dist", "src"],
+  "scripts": { "build": "tsc -p tsconfig.build.json", "prepack": "npm run build" }
+}
