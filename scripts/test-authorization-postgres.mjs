@@ -12,7 +12,7 @@ const root = process.cwd(), temporary = mkdtempSync(path.join(tmpdir(), "aurels-
 const bin = process.env.AURELS_TEST_POSTGRES_BIN ?? (process.platform==="win32" ? "C:/Program Files/PostgreSQL/18/bin" : "");
 const exe = (name) => path.join(bin, `${name}${process.platform === "win32" ? ".exe" : ""}`);
 const run = (name, args) => {
-  const result = spawnSync(exe(name), args, { encoding: "utf8", windowsHide: true, stdio: name === "pg_ctl" ? "ignore" : "pipe" });
+  const result = spawnSync(exe(name), args, { encoding: "utf8", windowsHide: true, stdio: name === "pg_ctl" && process.platform === "win32" ? "ignore" : "pipe" });
   if (result.status !== 0) throw new Error(`${name}: ${result.stderr || result.stdout || result.error}`);
   return result.stdout ?? "";
 };
@@ -52,7 +52,7 @@ function worker(workspace, requests, extra = {}) {
 let started = false;
 try {
   run("initdb", ["-D", path.join(temporary, "data"), "--auth=trust", "--username=aurels_test", "--no-locale", "--encoding=UTF8"]);
-  run("pg_ctl", ["-D", path.join(temporary, "data"), "-l", path.join(temporary, "server.log"), "-o", `-h 127.0.0.1 -p ${port}`, "-w", "start"]); started = true;
+  run("pg_ctl", ["-D", path.join(temporary, "data"), "-l", path.join(temporary, "server.log"), "-o", `-h 127.0.0.1 -p ${port} -c unix_socket_directories=`, "-w", "start"]); started = true;
   sql("create role anon; create role authenticated; create role service_role bypassrls; create schema extensions; create extension pgcrypto with schema extensions; create schema auth; create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,is_anonymous boolean default false,banned_until timestamptz,deleted_at timestamptz); grant usage on schema public,auth,extensions to service_role; grant select on auth.users to service_role;");
   for (const file of readdirSync(path.join(root, "supabase/migrations")).filter((f) => f.endsWith(".sql")).sort()) run("psql", [...connection, "-f", path.join(root, "supabase/migrations", file)]);
   fixture(ratePolicy,w,key);

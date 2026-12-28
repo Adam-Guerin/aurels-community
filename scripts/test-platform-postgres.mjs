@@ -11,7 +11,7 @@ const bin = process.env.AURELS_TEST_POSTGRES_BIN ?? (process.platform === "win32
 const exe = (name) => bin ? path.join(bin, `${name}${process.platform === "win32" ? ".exe" : ""}`) : name;
 const run = (name, args) => {
   // On Windows pg_ctl's detached server can retain inherited pipe handles.
-  const result = spawnSync(exe(name), args, { encoding: "utf8", windowsHide: true, stdio: name === "pg_ctl" ? "ignore" : "pipe" });
+  const result = spawnSync(exe(name), args, { encoding: "utf8", windowsHide: true, stdio: name === "pg_ctl" && process.platform === "win32" ? "ignore" : "pipe" });
   if (result.status !== 0) throw new Error(`${name} failed: ${result.stderr || result.stdout || result.error}`);
   return result.stdout ?? "";
 };
@@ -21,7 +21,7 @@ const port = await new Promise((resolve, reject) => {
 let started = false;
 try {
   run("initdb", ["-D", path.join(temporary, "data"), "--auth=trust", "--username=aurels_test", "--no-locale", "--encoding=UTF8"]);
-  run("pg_ctl", ["-D", path.join(temporary, "data"), "-l", path.join(temporary, "server.log"), "-o", `-h 127.0.0.1 -p ${port}`, "-w", "start"]); started = true;
+  run("pg_ctl", ["-D", path.join(temporary, "data"), "-l", path.join(temporary, "server.log"), "-o", `-h 127.0.0.1 -p ${port} -c unix_socket_directories=`, "-w", "start"]); started = true;
   const connection = ["-X", "-h", "127.0.0.1", "-p", String(port), "-U", "aurels_test", "-d", "postgres", "-v", "ON_ERROR_STOP=1"];
   const bootstrap = path.join(temporary, "bootstrap.sql");
   writeFileSync(bootstrap, `create role anon; create role authenticated; create role service_role bypassrls;
