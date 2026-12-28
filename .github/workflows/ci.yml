@@ -9,10 +9,11 @@ jobs:
   community:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      AURELS_COMMUNITY_DIR: ${{ runner.temp }}/aurels-community
     steps:
       - uses: actions/checkout@v4
+      - name: Select a disposable installation directory
+        run: printf 'AURELS_COMMUNITY_DIR=%s/aurels-community
+' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
