@@ -12,8 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Select a disposable installation directory
-        run: printf 'AURELS_COMMUNITY_DIR=%s/aurels-community
-' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+        run: echo "AURELS_COMMUNITY_DIR=$RUNNER_TEMP/aurels-community" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

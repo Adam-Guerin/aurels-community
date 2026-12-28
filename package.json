@@ -24,7 +24,6 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.54.0",
-    "@sentry/nextjs": "^11.26.0",
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.45.4",
     "@tailwindcss/postcss": "^4.3.3",
