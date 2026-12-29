@@ -44,7 +44,22 @@ jobs:
           export AURELS_E2E_APP_URL="$NEXT_PUBLIC_APP_URL"
           export AURELS_E2E_OWNER_EMAIL="$AURELS_WORKSPACE_PROVISIONING_EMAILS"
           npm run test:e2e:control-plane
-      - run: npm run community:demo -- --python
+      - name: Install the released Python SDK
+        run: |
+          python -m venv "$RUNNER_TEMP/protected-notes-python"
+          "$RUNNER_TEMP/protected-notes-python/bin/python" -m pip --isolated install --index-url https://pypi.org/simple/ --no-cache-dir aurels-control-plane==0.1.0
+          echo "AURELS_EXAMPLE_PYTHON=$RUNNER_TEMP/protected-notes-python/bin/python" >> "$GITHUB_ENV"
+      - name: Run Protected Notes with Action Checks and the registry SDKs
+        run: npm run aurels -- test --scenario protected-notes --dir "$RUNNER_TEMP/protected-notes-evidence"
+      - name: Upload Protected Notes evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: protected-notes-action-checks
+          path: |
+            ${{ runner.temp }}/protected-notes-evidence/report.json
+            ${{ runner.temp }}/protected-notes-evidence/report.md
+          if-no-files-found: ignore
       - run: npm run test:e2e:community-browser
       - name: Stop the disposable services
         if: always()
