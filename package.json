@@ -10,7 +10,7 @@
     "audit:runtime": "npm audit --omit=dev --audit-level=high",
     "verify:supabase-migrations": "node scripts/verify-supabase-migrations.mjs",
     "aurels": "node --experimental-transform-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/lib/register-test-typescript.mjs scripts/aurels.ts",
-    "test:action-checks": "node --test tests/tenant-crm-cli.test.mjs",
+    "test:action-checks": "node --test tests/tenant-crm-cli.test.mjs tests/protected-notes-cli.test.mjs",
     "test:community-installation": "node --test tests/community-installation.test.mjs",
     "test:e2e:community-surface": "node scripts/test-community-surface.mjs",
     "community:up": "node scripts/community.mjs up",
@@ -39,6 +39,7 @@
     "cross-spawn": "7.1.2"
   },
   "devDependencies": {
+    "@adamguerin/sdk": "0.1.0",
     "@eslint/eslintrc": "^3.3.1",
     "@types/node": "^20",
     "@types/react": "^19",

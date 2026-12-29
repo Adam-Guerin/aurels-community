@@ -4,16 +4,17 @@ Aurels Community is a self-hosted control plane for agent actions. Register agen
 
 ## Run locally
 
-Install Node.js 22, Docker Engine 28 or newer and Supabase CLI 2.65.5. Start Docker and run:
+Install Node.js 22.23 or later on the Node 22 line, Docker Engine 28 or newer and Supabase CLI 2.65.5. Start Docker and run the TypeScript Protected Notes demo:
 
 ~~~sh
+npm ci
 npm run community:up
 npm run community:demo
 ~~~
 
-The demo exercises the running product. One permitted file write executes, a denied write leaves the file unchanged, and the app verifies the corresponding stored audit records. The local services bind to loopback. No hosted account, model or API credentials are required. Initial installation fetches container images and npm dependencies.
+The demo uses the published TypeScript SDK against the running control plane. One permitted file write executes, a denied write leaves the file unchanged, and the app verifies the corresponding stored audit records. The local services bind to loopback. No hosted account, model or API credentials are required. Initial installation fetches container images and npm dependencies.
 
-Open [the local dashboard](http://localhost:54900/dashboard) to register agents, manage API keys and members, stage policies, review pending actions and verify decisions. Follow the [quickstart](docs/COMMUNITY_QUICKSTART.md) to sign in with the local inbox.
+Open [the local dashboard](http://localhost:54900/dashboard) to register agents, manage API keys and members, stage policies, review pending actions and verify decisions. Follow the [Protected Notes quickstart](docs/COMMUNITY_QUICKSTART.md) to run both published SDKs with Action Checks, read the evidence and sign in with the local inbox.
 
 - [SDK and API contracts](docs/COMMUNITY_API.md)
 - [Control plane workflow and acceptance test](docs/CONTROL_PLANE.md)

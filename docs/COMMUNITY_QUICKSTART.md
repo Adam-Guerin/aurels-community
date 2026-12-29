@@ -1,31 +1,49 @@
-# Aurels Community quickstart
+# Protected Notes with Aurels Community
 
-Run a registered agent, stage its policies, and watch one file write run and another stay blocked. Everything runs locally using Aurels, Supabase Auth, PostgREST and Postgres. The example uses a fixed tool and needs neither a hosted model nor an Aurels account.
+Run a registered agent and see one file write execute and another stay blocked. The example runs on local Community, uses a fixed tool, and needs no hosted model or Aurels account.
 
-## Run the example
+## 1. Start Community
 
-Use a checkout containing the application and migrations. Install Node.js 22, Docker Engine 28 or newer with Linux containers, and [Supabase CLI 2.65.5](https://github.com/supabase/cli/releases/tag/v2.65.5). Start Docker and leave TCP ports 54900, 54921, 54922, and 54923 free. The launcher uses the CLI's local container images. Internet access is required for the initial image and npm downloads and the current application's font build.
+From a [Community source checkout](https://github.com/Adam-Guerin/aurels-community), install Node.js 22.23 or later on the Node 22 line, Docker Engine 28 or newer with Linux containers, and [Supabase CLI 2.65.5](https://github.com/supabase/cli/releases/tag/v2.65.5). Start Docker. Leave ports 54900 and 54920 through 54923 free, or use the port offset below. The first run downloads dependencies and container images and builds the app. Its duration depends on download speed and Docker resources.
 
-From the repository root, run:
-
-```sh
+~~~sh
+npm ci
 npm run community:up
-npm run community:demo
-```
+~~~
 
-The first command creates a private local installation directory, generates distinct application secrets, starts the loopback services, applies pending SQL migrations, builds the application image, and checks readiness. The script does not read the repository's `.env`. It uses the current directory only for source and migrations. It stops on readiness failure. A warning about the support webhook is expected in a local installation without support routing.
+`npm ci` installs the demo's pinned [TypeScript SDK from npm](https://www.npmjs.com/package/@adamguerin/sdk/v/0.1.0). The launcher creates a private local installation, starts loopback services, applies migrations and checks readiness. A warning about the support webhook is expected without local support routing.
 
-The second command creates an enrolled fixture identity in local Auth and uses the real workspace provisioning and session APIs. It creates a dedicated operator credential, registers the agent, stages and activates two rules, and calls the application through the TypeScript SDK. A real file is written only after an `ALLOW` and a successful one-time permit claim. The blocked write is checked against the actual file. The command verifies the persisted audit chain and prints the decision link. Each demo run adds a new agent and policy pair to its local workspace.
+## 2. Run Protected Notes with both SDKs
 
-Expected results:
+Create and activate a Python 3.11 or newer virtual environment from the repository root.
 
-```text
-ALLOW  · permit claimed before the real file write
-BLOCK  · external destination rejected; no second write
-Audit  · 2 workspace events verified …
-```
+~~~sh
+python -m venv .aurels/venv
+source .aurels/venv/bin/activate
+~~~
 
-Open [Aurels sign-in](http://localhost:54900/auth/login), request a secure link for `owner-community@aurels.test`, and open the newest message in the [local mail inbox](http://127.0.0.1:54923). Open **Decisions** in the dashboard to inspect the stored event and export its evidence. The local Auth bootstrap and inbox belong to this loopback-only development profile.
+On PowerShell, use `.aurels/venv/Scripts/Activate.ps1` in place of the `source` command. You can also set `AURELS_EXAMPLE_PYTHON` to the virtual environment interpreter and use that path for `pip`.
+
+~~~sh
+python -m pip --isolated install --index-url https://pypi.org/simple/ aurels-control-plane==0.1.0
+npm run aurels -- test --scenario protected-notes --dir .aurels/protected-notes
+npm run aurels -- report --dir .aurels/protected-notes
+~~~
+
+The live Action Checks scenario provisions the local workspace, then creates a dedicated agent, operator key and two active policies for each SDK. Each agent attempts two calls to `notes.append`.
+
+| Case | Stored decision | Resulting file |
+| --- | --- | --- |
+| Local note | `ALLOW` | The SDK claims the permit and the handler writes one note. |
+| External destination label | `BLOCK` | The note stays unchanged. |
+
+Action Checks verifies the four persisted decisions and the workspace audit chain. It exits nonzero on a failed check and writes `.aurels/protected-notes/report.json` and `report.md` with expected and observed results. Community CI runs the same command with the published SDKs and uploads both reports as `protected-notes-action-checks`. Rerun the test to check fresh decisions. Each run registers new fixture agents, and the verified event count is for the whole local workspace.
+
+For the TypeScript demo on its own, run `npm run community:demo`. Run `npm run community:demo -- --python` to use both clients and print the report to the terminal.
+
+## 3. View the decisions
+
+Open [Aurels sign-in](http://localhost:54900/auth/login), request a secure link for `owner-community@aurels.test`, and open the newest message in the [local mail inbox](http://127.0.0.1:54923). Use the per-agent decision links printed by the test to inspect the stored events and export evidence. For an offset installation, use the dashboard and inbox URLs printed in the terminal. The fixture account and inbox are for the loopback-only development profile.
 
 ## Connect your own agent
 
@@ -33,14 +51,7 @@ Open [Aurels sign-in](http://localhost:54900/auth/login), request a secure link 
 2. Stage a precise allow rule for the agent, tool, and operation, then inspect and activate it. Add a block or review rule for more sensitive cases. Use a separate personal operator session for human approval. Follow the [Control Plane runbook](CONTROL_PLANE.md) for the browser workflow.
 3. Put the SDK in a trusted process that owns dispatch and tool credentials. Expose only approved tool names and dispatch using the inspected arguments supplied to the callback. See [SDK and API contracts](COMMUNITY_API.md) for TypeScript, Python, and plain HTTP.
 
-The Python path uses standard-library networking at runtime. In a Python 3.11+ virtual environment, install the package from this checkout and verify it against the same local control plane:
-
-```sh
-python -m pip install ./packages/sdk-python
-npm run community:demo -- --python
-```
-
-If the selected interpreter is named differently, set `AURELS_EXAMPLE_PYTHON` to its executable. The example uses the same enrolled fixture, creates a new agent for the run, and repeats the allowed and blocked writes through the installed Python client.
+For a separate agent project, use `npm install @adamguerin/sdk@0.1.0` or `python -m pip install aurels-control-plane==0.1.0`. The TypeScript import is `@adamguerin/sdk` and the Python import is `aurels_control_plane`.
 
 ## Operate the local installation
 

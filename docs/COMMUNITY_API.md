@@ -17,10 +17,10 @@ An `ALLOW` or approval is permission to request the one-time claim. The executor
 
 ## TypeScript
 
-Run `npm ci` in the source checkout to get the compiler, then `npm run build:sdk`. `npm pack ./packages/sdk` produces a local ESM tarball with JavaScript output and declaration files. Install that tarball in your agent using `npm install /path/to/aurels-sdk-0.1.0.tgz`. The package is private and this workflow uses no registry publication.
+Install the public client with `npm install @adamguerin/sdk@0.1.0` in an agent project using Node.js 22 or later. The [Protected Notes quickstart](COMMUNITY_QUICKSTART.md) shows a live Community check.
 
 ```ts
-import { Aurels, createGuardedExecutor } from "@aurels/sdk";
+import { Aurels, createGuardedExecutor } from "@adamguerin/sdk";
 
 const client = new Aurels({
   apiKey: process.env.AURELS_API_KEY!,
@@ -39,11 +39,11 @@ const dispatch = createGuardedExecutor(client, { id: "registered-agent" }, {
 await dispatch("read", { noteId: "report-1" });
 ```
 
-Here `notes` is the operator's trusted, preconfigured tool implementation. The guarded executor requires an explicit matching allow rule. Existing `@aurels/sdk/source` and repository TypeScript paths support source consumers.
+Here `notes` is the operator's trusted, preconfigured tool implementation. The guarded executor requires an explicit matching allow rule. The repository copy under `packages/sdk` remains available to source consumers.
 
 ## Python
 
-Install from this checkout with `python -m pip install ./packages/sdk-python` inside a virtual environment. The build uses setuptools and the SDK has zero third-party runtime dependencies.
+Install the public client with `python -m pip install aurels-control-plane==0.1.0` in a Python 3.11 or later virtual environment. The SDK has zero third-party runtime dependencies.
 
 ```python
 import os
