@@ -45,7 +45,7 @@ try {
   await table.getByText("local.notes.append", { exact: true }).first().waitFor();
   const blocked = table.getByRole("row").filter({ hasText: "local.notes.append" }).filter({
     has: page.getByText("Blocked", { exact: true }),
-  }).first();
+  }).filter({ has: page.getByText("Blocking rules: Block export-labelled notes", { exact: true }) }).first();
   await blocked.getByText("Blocking rules: Block export-labelled notes", { exact: true }).waitFor();
   await blocked.getByText(/^Risk signals:/).waitFor();
   await blocked.getByRole("link", { name: /^View decision / }).click();
