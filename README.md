@@ -4,7 +4,7 @@ Aurels Community is a self-hosted control plane for agent actions. Register agen
 
 ## Run locally
 
-Install Node.js 22.23 or later on the Node 22 line, Docker Engine 28 or newer and Supabase CLI 2.65.5. Start Docker and run the TypeScript Protected Notes demo:
+Install Node.js 22.23 or later on the Node 22 line, Docker Engine 28 or newer and Supabase CLI 2.65.5. Start Docker, [check the local ports](docs/COMMUNITY_QUICKSTART.md#1-start-community), and run the TypeScript Protected Notes demo:
 
 ~~~sh
 npm ci

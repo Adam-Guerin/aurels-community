@@ -41,8 +41,24 @@ try {
   });
   await page.getByRole("heading", { name: "Decisions", exact: true }).waitFor({ timeout: 15_000 });
   await page.goto(installation.app + "/dashboard/decisions");
-  await page.getByRole("table", { name: "Decision history" }).getByText("local.notes.append", { exact: true }).first().waitFor();
-  console.log("PASS browser sign-in via local email and access to persisted Community decisions.");
+  const table = page.getByRole("table", { name: "Decision history" });
+  await table.getByText("local.notes.append", { exact: true }).first().waitFor();
+  const blocked = table.getByRole("row").filter({ hasText: "local.notes.append" }).filter({
+    has: page.getByText("Blocked", { exact: true }),
+  }).first();
+  await blocked.getByText("Blocking rules: Block export-labelled notes", { exact: true }).waitFor();
+  await blocked.getByText(/^Risk signals:/).waitFor();
+  await blocked.getByRole("link", { name: /^View decision / }).click();
+  const rules = page.getByRole("heading", { name: "Blocking rules", exact: true }).locator("..");
+  const signals = page.getByRole("heading", { name: "Risk signals", exact: true }).locator("..");
+  const reasons = page.getByRole("heading", { name: "Decision reasons", exact: true }).locator("..");
+  await rules.getByText("Block export-labelled notes · v1", { exact: true }).waitFor();
+  await signals.getByText(/missing agent owner/).waitFor();
+  assert.doesNotMatch(await rules.innerText(), /Allow notes|missing agent owner/);
+  assert.doesNotMatch(await reasons.innerText(), /missing agent owner/);
+  assert.doesNotMatch(await signals.innerText(), /Block export-labelled notes/);
+  await page.getByText("No permit issued", { exact: true }).waitFor();
+  console.log("PASS browser sign-in via local email, persisted blocking rules, and separate risk signals.");
   if (process.env.AURELS_VERIFY_MOTION === "1") {
     await page.goto(installation.app + "/dashboard/agent-inventory");
     const actions = page.getByRole("button", { name: "Agent actions" });

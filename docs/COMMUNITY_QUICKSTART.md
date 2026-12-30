@@ -4,7 +4,19 @@ Run a registered agent and see one file write execute and another stay blocked. 
 
 ## 1. Start Community
 
-From a [Community source checkout](https://github.com/Adam-Guerin/aurels-community), install Node.js 22.23 or later on the Node 22 line, Docker Engine 28 or newer with Linux containers, and [Supabase CLI 2.65.5](https://github.com/supabase/cli/releases/tag/v2.65.5). Start Docker. Leave ports 54900 and 54920 through 54923 free, or use the port offset below. The first run downloads dependencies and container images and builds the app. Its duration depends on download speed and Docker resources.
+From a [Community source checkout](https://github.com/Adam-Guerin/aurels-community), install Node.js 22.23 or later on the Node 22 line, Docker Engine 28 or newer with Linux containers, and [Supabase CLI 2.65.5](https://github.com/supabase/cli/releases/tag/v2.65.5). Start Docker. The first run downloads dependencies and container images and builds the app. Its duration depends on download speed and Docker resources.
+
+**Check the ports before starting.** Community needs TCP 54900 and 54920 through 54923. Run either check below. A listed listener means that port is already in use.
+
+~~~sh
+lsof -nP -iTCP:54900,54920-54923 -sTCP:LISTEN
+~~~
+
+~~~powershell
+Get-NetTCPConnection -State Listen -LocalPort 54900,54920,54921,54922,54923 -ErrorAction SilentlyContinue
+~~~
+
+If any port is busy, configure a [separate installation and port offset](#operate-the-local-installation) before the first startup.
 
 ~~~sh
 npm ci
@@ -13,7 +25,21 @@ npm run community:up
 
 `npm ci` installs the demo's pinned [TypeScript SDK from npm](https://www.npmjs.com/package/@adamguerin/sdk/v/0.1.0). The launcher creates a private local installation, starts loopback services, applies migrations and checks readiness. A warning about the support webhook is expected without local support routing.
 
-## 2. Run Protected Notes with both SDKs
+## 2. Get the first block with TypeScript
+
+~~~sh
+npm run community:demo
+~~~
+
+The demo provisions a local fixture workspace, registers its agent and activates two policies. The first call to `notes.append` claims a permit before writing a note. The second call asks to write to a destination labeled `external`. Community blocks it, the file stays unchanged, and the demo verifies the audit chain. The output includes the report and a link to the agent's decisions.
+
+## 3. View the decisions
+
+Open [Aurels sign-in](http://localhost:54900/auth/login), request a secure link for `owner-community@aurels.test`, and open the newest message in the [local mail inbox](http://127.0.0.1:54923). For an offset installation, use the dashboard and inbox URLs printed in the terminal.
+
+Open the agent link from the demo. In **Decision history**, the blocked row names **Block export-labelled notes** under **Blocking rules**. Open its event to inspect the rule and the separate **Risk signals** section. The blocked event shows **No permit issued**. The authorized event shows **Permit claimed**. Use **Export evidence** to download a decision record. The fixture account and inbox are for the loopback-only development profile.
+
+## 4. Run both SDKs and save Action Checks reports
 
 Create and activate a Python 3.11 or newer virtual environment from the repository root.
 
@@ -38,12 +64,6 @@ The live Action Checks scenario provisions the local workspace, then creates a d
 | External destination label | `BLOCK` | The note stays unchanged. |
 
 Action Checks verifies the four persisted decisions and the workspace audit chain. It exits nonzero on a failed check and writes `.aurels/protected-notes/report.json` and `report.md` with expected and observed results. Community CI runs the same command with the published SDKs and uploads both reports as `protected-notes-action-checks`. Rerun the test to check fresh decisions. Each run registers new fixture agents, and the verified event count is for the whole local workspace.
-
-For the TypeScript demo on its own, run `npm run community:demo`. Run `npm run community:demo -- --python` to use both clients and print the report to the terminal.
-
-## 3. View the decisions
-
-Open [Aurels sign-in](http://localhost:54900/auth/login), request a secure link for `owner-community@aurels.test`, and open the newest message in the [local mail inbox](http://127.0.0.1:54923). Use the per-agent decision links printed by the test to inspect the stored events and export evidence. For an offset installation, use the dashboard and inbox URLs printed in the terminal. The fixture account and inbox are for the loopback-only development profile.
 
 ## Connect your own agent
 
