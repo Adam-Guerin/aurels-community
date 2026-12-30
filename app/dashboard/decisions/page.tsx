@@ -87,12 +87,16 @@ export default function DecisionsPage() {
   const columns: Column<AuditEvent>[] = [
     { id: "event", title: "Event", rowHeader: true, cell: event => <Link href={dashboardAuditDetailHref(event.id)} className="au-mono" aria-label={`View decision ${event.id}`}>#{event.sequence}</Link> },
     { id: "agent", title: "Agent", cell: event => event.request.agent.name || event.request.agent.id },
-    { id: "action", title: "Action", cell: event => <>
-      <span className="au-mono">{event.request.action.provider}.{event.request.action.operation}</span>
-      <p className="au-muted">{event.request.action.category} · {new Date(event.created_at).toLocaleString()}</p>
-      {event.result.matched_policies.length > 0 && <p className="au-muted">Policies: {event.result.matched_policies.map(policy => policy.name).join(", ")}</p>}
-      {event.result.risk_factors.length > 0 && <p className="au-muted">{event.result.risk_factors.join(" · ")}</p>}
-    </> },
+    { id: "action", title: "Action", cell: event => {
+      const blockingRules = event.result.decision === "BLOCK" ? event.result.matched_policies.filter(policy => policy.decision === "BLOCK") : [];
+      const policies = blockingRules.length ? blockingRules : event.result.matched_policies;
+      return <>
+        <span className="au-mono">{event.request.action.provider}.{event.request.action.operation}</span>
+        <p className="au-muted">{event.request.action.category} · {new Date(event.created_at).toLocaleString()}</p>
+        {policies.length > 0 && <p className="au-muted">{blockingRules.length ? "Blocking rules" : "Matched policies"}: {policies.map(policy => policy.name).join(", ")}</p>}
+        {event.result.risk_factors.length > 0 && <p className="au-muted">Risk signals: {event.result.risk_factors.join(" · ")}</p>}
+      </>;
+    } },
     { id: "decision", title: "Decision", cell: event => <DecisionStatus decision={event.result.decision} /> },
     { id: "risk", title: "Risk", numeric: true, cell: event => event.result.risk_score },
   ];

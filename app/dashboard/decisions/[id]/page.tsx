@@ -56,6 +56,11 @@ export default function DecisionDetailPage() {
 
   const lifecycle = event ? describeDecisionTrace(event.result.decision, trace) : null;
   const rationale = trace?.approval?.rationale ?? event?.approval?.rationale;
+  const blockingRules = event?.result.decision === "BLOCK"
+    ? event.result.matched_policies.filter(policy => policy.decision === "BLOCK")
+    : [];
+  const riskSignals = event?.result.risk_factors ?? [];
+  const decisionReasons = event?.result.reasons.filter(reason => !riskSignals.includes(reason)) ?? [];
 
   return <WorkspaceFrame page="Decision inspector">
     <PageHeading title="Decision inspector" description="Trace the recorded action, authorization outcome and audit evidence."
@@ -88,9 +93,15 @@ export default function DecisionDetailPage() {
               </> },
             ]} />
             {trace?.unavailable && <p role="status" className="au-muted">Some review or permit evidence is unavailable.</p>}
+            {blockingRules.length > 0 && <div className="au-evidence-notes"><h3>Blocking rules</h3>
+              <ul>{blockingRules.map(policy => <li key={policy.id}>{policy.name} · v{policy.version}</li>)}</ul>
+            </div>}
             <div className="au-evidence-notes"><h3>Decision reasons</h3>
-              {event.result.reasons.length ? <ul>{event.result.reasons.map((reason, index) => <li key={index}>{reason}</li>)}</ul> : <p>No reason provided.</p>}
+              {decisionReasons.length ? <ul>{decisionReasons.map((reason, index) => <li key={index}>{reason}</li>)}</ul> : <p>No additional reason provided.</p>}
             </div>
+            {riskSignals.length > 0 && <div className="au-evidence-notes"><h3>Risk signals</h3>
+              <ul>{riskSignals.map((signal, index) => <li key={index}>{signal}</li>)}</ul>
+            </div>}
           </Panel>
           <Panel title="Evidence">
             <dl className="au-evidence">
